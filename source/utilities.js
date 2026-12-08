@@ -18,7 +18,6 @@ export function stringReplaceAll(string, substring, postfix) {
 	return returnValue;
 }
 
-//adding a blank function
 export function blank() {}
 
 export function stringEncaseCRLFWithFirstIndex(string, prefix, postfix, index) {
