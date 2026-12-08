@@ -7,7 +7,7 @@ export function stringReplaceAll(string, substring, postfix) {
 
 	const substringLength = substring.length;
 	let endIndex = 0;
-	let returnValue = '';
+	let returnValue = "";
 	do {
 		returnValue += string.slice(endIndex, index) + substring + postfix;
 		endIndex = index + substringLength;
@@ -18,14 +18,21 @@ export function stringReplaceAll(string, substring, postfix) {
 	return returnValue;
 }
 
+//adding a blank function
+export function blank() {}
+
 export function stringEncaseCRLFWithFirstIndex(string, prefix, postfix, index) {
 	let endIndex = 0;
-	let returnValue = '';
+	let returnValue = "";
 	do {
-		const isGotCR = string[index - 1] === '\r';
-		returnValue += string.slice(endIndex, (isGotCR ? index - 1 : index)) + prefix + (isGotCR ? '\r\n' : '\n') + postfix;
+		const isGotCR = string[index - 1] === "\r";
+		returnValue +=
+			string.slice(endIndex, isGotCR ? index - 1 : index) +
+			prefix +
+			(isGotCR ? "\r\n" : "\n") +
+			postfix;
 		endIndex = index + 1;
-		index = string.indexOf('\n', endIndex);
+		index = string.indexOf("\n", endIndex);
 	} while (index !== -1);
 
 	returnValue += string.slice(endIndex);
